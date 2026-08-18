@@ -15,8 +15,8 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-CHAT_MODEL = os.getenv("GROQ_CHAT_MODEL", "llama-3.3-70b-versatile")
-SUMMARIZATION_MODEL = os.getenv("GROQ_SUMMARIZATION_MODEL", "llama-3.1-8b-instant")
+CHAT_MODEL = "llama-3.3-70b-versatile"
+SUMMARIZATION_MODEL = "llama-3.1-8b-instant"
 ENABLE_RAG = os.getenv("ENABLE_RAG", "true").lower() == "true"
 
 # Optional food-db context
@@ -150,14 +150,14 @@ def _build_messages(message: str, context: Optional[Dict] = None,
 
 def send_message(message: str, context: Optional[Dict] = None,
                  model: Optional[str] = None) -> str:
-    return _chat_completion(_build_messages(message, context), model or CHAT_MODEL)
+    return _chat_completion(_build_messages(message, context), CHAT_MODEL)
 
 
 def chat_with_history(message: str, history: List[Dict],
                       context: Optional[Dict] = None,
                       model: Optional[str] = None) -> str:
     return _chat_completion(
-        _build_messages(message, context, history), model or CHAT_MODEL
+        _build_messages(message, context, history), CHAT_MODEL
     )
 
 
