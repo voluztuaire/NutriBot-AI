@@ -15,7 +15,7 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-CHAT_MODEL = "llama-3.3-70b-versatile"
+CHAT_MODEL = "qwen-2.5-32b"
 SUMMARIZATION_MODEL = "llama-3.1-8b-instant"
 ENABLE_RAG = os.getenv("ENABLE_RAG", "true").lower() == "true"
 
